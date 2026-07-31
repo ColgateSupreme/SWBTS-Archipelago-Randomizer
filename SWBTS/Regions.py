@@ -33,9 +33,12 @@ def connect_regions(world: SWBTSAP) -> None:
 
     for campaign in Campaigns:
         campaign_region = world.get_region(campaign)
-        menu.connect(
-            campaign_region, 
-            f"Unlock {campaign}", 
-            lambda state, c=campaign:
-                state.has(f"Unlock Campaign: {c.removesuffix(' Campaign')}", world.player)
-        )
+        if campaign == "Pixem Campaign":
+            menu.connect(campaign_region, f"Unlock {campaign}")
+        else:
+            menu.connect(
+                campaign_region, 
+                f"Unlock {campaign}", 
+                lambda state, c=campaign:
+                    state.has(f"Unlock Campaign: {c.removesuffix(' Campaign')}", world.player)
+            )

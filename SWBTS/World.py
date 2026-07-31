@@ -25,7 +25,7 @@ class SWBTSAP(World):
     }
     #========ADD THE FUNCTIONS ABOVE=========
 
-    origin_region_name = "Main"
+    origin_region_name = "Menu"
 
     def create_regions(self) -> None:
         Regions.create_and_connect_regions(self)

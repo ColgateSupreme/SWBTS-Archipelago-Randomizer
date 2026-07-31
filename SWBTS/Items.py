@@ -120,6 +120,7 @@ item_table = {
     **item_table_traps,
     **item_table_helpers,
     **item_table_inventory,
+    **event_item_table,
 }
 
 group_fillers = {"fillers": item_table_filler.keys()}

@@ -1,6 +1,7 @@
 from BaseClasses import Location
 from typing import TYPE_CHECKING
 from .LifeEventData import life_events
+from .Items import SWBTSItem
 if TYPE_CHECKING:
     from .World import SWBTSAP
 
@@ -100,6 +101,22 @@ for _, (name, days) in campaign_data.items():
     })
     location_id_index += 4
 
+location_table_events = {
+    "Pixem Gold Trophy": None,
+    "Mr. Zip It Gold Trophy": None,
+    "Wenbill Gold Trophy": None,
+    "Holmit Miskie Gold Trophy": None,
+    "Nuria Voll Gold Trophy": None,
+    "Rep. Hoddle Gold Trophy": None,
+    "B'ho Maximum Gold Trophy": None,
+    "Fulds Gold Trophy": None,
+    "Avett Clime Gold Trophy": None,
+    "Citizen Grumble Gold Trophy": None,
+    "Wengrave Shup Gold Trophy": None,
+    "xX_Terror23_Xx Gold Trophy": None,
+    "Wenbill's Nightmare Gold Trophy": None,
+    "Grob Olk Gold Trophy": None,
+}
 
 def build_life_event_locations(start_id: int) -> dict:
     locations = {}
@@ -122,7 +139,8 @@ def give_all_locations_table() -> dict:
         **location_table_wealth,
         **location_table_trades,
         **location_table_campaigns,
-        **location_table_life_events
+        **location_table_life_events,
+        **location_table_events,
     }
 
 def setup_location_table_with_settings(options) -> dict:
@@ -131,6 +149,7 @@ def setup_location_table_with_settings(options) -> dict:
     total_table.update(location_table_campaigns)
     total_table.update(location_table_wealth)
     total_table.update(location_table_trades)
+    total_table.update(location_table_events)
 
     if options.planetsanity.value == 1:
         total_table.update(location_table_planets)
@@ -184,18 +203,18 @@ def create_regular_locations(world: "SWBTSAP") -> None:
             region = world.get_region("Unlockables")
             region.locations.append(SWBTSLocation(world.player, name, address, region))
 
-def create_events(world: SWBTSAP) -> None:
-    world.multiworld.get_location("Gold Trophy (Pixem)", world.player).place_locked_item(world.create_event("Gold Trophy: Pixem"))
-    world.multiworld.get_location("Gold Trophy (Mr. Zip It)", world.player).place_locked_item(world.create_event("Gold Trophy: Mr. Zip It"))
-    world.multiworld.get_location("Gold Trophy (Wenbill)", world.player).place_locked_item(world.create_event("Gold Trophy: Wenbill"))
-    world.multiworld.get_location("Gold Trophy (Holmit Miskie)", world.player).place_locked_item(world.create_event("Gold Trophy: Holmit Miskie"))
-    world.multiworld.get_location("Gold Trophy (Nuria Voll)", world.player).place_locked_item(world.create_event("Gold Trophy: Nuria Voll"))
-    world.multiworld.get_location("Gold Trophy (Rep. Hoddle)", world.player).place_locked_item(world.create_event("Gold Trophy: Rep. Hoddle"))
-    world.multiworld.get_location("Gold Trophy (B'ho Maximum)", world.player).place_locked_item(world.create_event("Gold Trophy: B'ho Maximum"))
-    world.multiworld.get_location("Gold Trophy (Fulds)", world.player).place_locked_item(world.create_event("Gold Trophy: Fulds"))
-    world.multiworld.get_location("Gold Trophy (Avett Clime)", world.player).place_locked_item(world.create_event("Gold Trophy: Avett Clime"))
-    world.multiworld.get_location("Gold Trophy (Citizen Grumble)", world.player).place_locked_item(world.create_event("Gold Trophy: Citizen Grumble"))
-    world.multiworld.get_location("Gold Trophy (Wengrave Shup)", world.player).place_locked_item(world.create_event("Gold Trophy: Wengrave Shup"))
-    world.multiworld.get_location("Gold Trophy (xX_Terror23_Xx)", world.player).place_locked_item(world.create_event("Gold Trophy: xX_Terror23_Xx"))
-    world.multiworld.get_location("Gold Trophy (Wenbill's Nightmare)", world.player).place_locked_item(world.create_event("Gold Trophy: Wenbill's Nightmare"))
-    world.multiworld.get_location("Gold Trophy (Grob Olk)", world.player).place_locked_item(world.create_event("Gold Trophy: Grob Olk"))
+def create_events(world: "SWBTSAP") -> None:
+    world.multiworld.get_location("Pixem Gold Trophy", world.player).place_locked_item(SWBTSItem("Gold Trophy: Pixem", world.player))
+    world.multiworld.get_location("Mr. Zip It Gold Trophy", world.player).place_locked_item(SWBTSItem("Gold Trophy: Mr. Zip It", world.player))
+    world.multiworld.get_location("Wenbill Gold Trophy", world.player).place_locked_item(SWBTSItem("Gold Trophy: Wenbill", world.player))
+    world.multiworld.get_location("Holmit Miskie Gold Trophy", world.player).place_locked_item(SWBTSItem("Gold Trophy: Holmit Miskie", world.player))
+    world.multiworld.get_location("Nuria Voll Gold Trophy", world.player).place_locked_item(SWBTSItem("Gold Trophy: Nuria Voll", world.player))
+    world.multiworld.get_location("Rep. Hoddle Gold Trophy", world.player).place_locked_item(SWBTSItem("Gold Trophy: Rep. Hoddle", world.player))
+    world.multiworld.get_location("B'ho Maximum Gold Trophy", world.player).place_locked_item(SWBTSItem("Gold Trophy: B'ho Maximum", world.player))
+    world.multiworld.get_location("Fulds Gold Trophy", world.player).place_locked_item(SWBTSItem("Gold Trophy: Fulds", world.player))
+    world.multiworld.get_location("Avett Clime Gold Trophy", world.player).place_locked_item(SWBTSItem("Gold Trophy: Avett Clime", world.player))
+    world.multiworld.get_location("Citizen Grumble Gold Trophy", world.player).place_locked_item(SWBTSItem("Gold Trophy: Citizen Grumble", world.player))
+    world.multiworld.get_location("Wengrave Shup Gold Trophy", world.player).place_locked_item(SWBTSItem("Gold Trophy: Wengrave Shup", world.player))
+    world.multiworld.get_location("xX_Terror23_Xx Gold Trophy", world.player).place_locked_item(SWBTSItem("Gold Trophy: xX_Terror23_Xx", world.player))
+    world.multiworld.get_location("Wenbill's Nightmare Gold Trophy", world.player).place_locked_item(SWBTSItem("Gold Trophy: Wenbill's Nightmare", world.player))
+    world.multiworld.get_location("Grob Olk Gold Trophy", world.player).place_locked_item(SWBTSItem("Gold Trophy: Grob Olk", world.player))
