@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from .World import SWBTSAP
 
 def _has_enough_trophies(world: SWBTSAP, goal: int):
-    count = sum(state.has(event_item, world.player) for event_item in event_item_table)
+    count = sum(Has(event_item, world.player) for event_item in event_item_table)
     return count >= goal
 
 # ADD RULES HERE ONCE THERE ARE ACTUAL ITEMS
@@ -513,4 +513,4 @@ def set_all_location_rules(world: SWBTSAP) -> None:
     and state.count("Progressive Short Capacity", world.player) >= 15 and can_play_grob_olk))
 
 def set_completion_condition(world: SWBTSAP, options: int) -> None:
-    world.set_completion_rule(lambda state: _has_enough_trophies(world, options))
+    world.set_completion_rule(_has_enough_trophies(world, options))
