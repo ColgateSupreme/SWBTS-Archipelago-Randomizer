@@ -1,3 +1,4 @@
+using System.Collections;
 using HarmonyLib;
 
 namespace SWBTS_AP.ItemData;
@@ -47,19 +48,17 @@ public class FillerItems
     }
 
     private static readonly Queue<int> PendingCredits = new();
+    private static bool processingCredits;
     private static void GiveCredits(int amount)
     {
-        // if not in an active campaign, assign to queue and wait until one is active
-        // then give credits and dequeue
+        // assign to queue and try to give credits.
+        // if no campaign is active, wait
+        PendingCredits.Enqueue(amount);
+        
         var campaign = GameManager.instance.campaignManager.GetActiveCampaign();
-        if (campaign != null)
+        if (campaign != null && !processingCredits)
         {
-            campaign.ChangeMoney(amount, false);
-            //GameManager.instance.soundManager.CreateSound(soundMediumBurst);
-        }
-        else
-        {
-            PendingCredits.Enqueue(amount);
+            GameManager.instance.StartCoroutine(FlushPendingCreditsNextFrame());
         }
     }
     private static void FlushPendingCredits()
@@ -67,17 +66,28 @@ public class FillerItems
         var campaign = GameManager.instance.campaignManager.GetActiveCampaign();
         if (campaign == null)
             return;
+        if (processingCredits)
+            return;
+        
+        GameManager.instance.StartCoroutine(FlushPendingCreditsNextFrame());
+    }
 
+    private static IEnumerator FlushPendingCreditsNextFrame()
+    {
+        processingCredits = true;
+        yield return null;
         while (PendingCredits.Count > 0)
         {
             int amount = PendingCredits.Dequeue();
-            campaign.ChangeMoney(amount, false);
-            //GameManager.instance.soundManager.CreateSound(soundMediumBurst);
+            var campaign = GameManager.instance.campaignManager.GetActiveCampaign();
+            campaign.ChangeMoney(amount);
+            yield return null; // Wait a frame between adding each chunk of credits so we don't overwhelm the game and cause random crashes/desyncs
         }
+        processingCredits = false;
     }
 
-    [HarmonyPatch(typeof(CampaignData), "SetActiveCampaign")]
-    public static class InitializeNewCampaignPatch
+    [HarmonyPatch(typeof(CampaignState), "AdvanceDay")]
+    public static class AdvanceDayCampaignPatch
     {
         public static void Postfix()
         {

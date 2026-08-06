@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Archipelago.MultiClient.Net.Colors;
 using BepInEx;
 using UnityEngine;
 
@@ -128,6 +129,7 @@ public static class ArchipelagoConsole
         textStyle.fontSize = Hidden ? (int)(Screen.height * 0.0165f) : (int)(Screen.height * 0.0185f);
         textStyle.normal.textColor = Color.white;
         textStyle.wordWrap = !Hidden;
+        textStyle.richText = true;
         textStyle.font = ConsoleFont;
 
         var xPadding = (int)(Screen.width * 0.01f);
@@ -154,5 +156,24 @@ public static class ArchipelagoConsole
         width = (int)(Screen.width * 0.035f);
         yPos += (int)(Screen.height * 0.03f);
         SendCommandButton = new Rect(xPos, yPos, width, height);
+    }
+    
+    public static string GetColorHex(PaletteColor? color)
+    {
+        return color switch
+        {
+            PaletteColor.Red => "#EE0000",
+            PaletteColor.Green => "#00FF7F",
+            PaletteColor.Yellow => "#FAFAD2",
+            PaletteColor.Blue => "#6495ED",
+            PaletteColor.Magenta => "#EE00EE",
+            PaletteColor.Cyan => "#00EEEE",
+            PaletteColor.Black => "#000000",
+            PaletteColor.White => "#FFFFFF",
+            PaletteColor.SlateBlue => "#6D8BE8",
+            PaletteColor.Salmon => "#FA8072",
+            PaletteColor.Plum => "#AF99EF",
+            _ => "#FFFFFF"
+        };
     }
 }

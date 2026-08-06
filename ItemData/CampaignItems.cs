@@ -6,7 +6,7 @@ namespace SWBTS_AP.ItemData;
 
 public class CampaignItems
 {
-    private static readonly HashSet<string> UnlockedCampaigns = new()
+    public static HashSet<string> UnlockedCampaigns = new()
     {
         "DEMO CAMPAIGN 1"
     };

@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using HarmonyLib;
 using Archipelago.MultiClient.Net;
+using Archipelago.MultiClient.Net.Helpers;
 using SWBTS_AP.LocationData;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -24,6 +25,8 @@ public class Plugin : BaseUnityPlugin
     internal new static ManualLogSource Logger;
     public static ArchipelagoClient ArchipelagoClient;
     internal static HashSet<string> CheckedLocations = new();
+    public static HashSet<string> CheckedGoalLocations = new();
+    public static int LastCheckedItemIndex = -1;
 
     private void Awake()
     {
@@ -83,74 +86,12 @@ public class Plugin : BaseUnityPlugin
             Logger.LogWarning($"Unknown location: {locationName}");
         }
     }
-    // Print Planet.GetSpeciesList() for each planet
-    // Print CampaignBlueprint.GetPlanetsUnlockedAtStart() for each campaign
-    // Print MetaProgressManager.GetAllCampaignDatas()
-    // foreach (CampaignData allCampaignData in GameManager.instance.metaProgressManager.GetAllCampaignDatas())
-    public static void InfoDump()
+
+    public static void CheckGoalStatus()
     {
-        // ====================================
-        ObjectDatabase database = GameManager.instance.GetObjectDatabase();
-
-        Logger.LogInfo("===== STORY CAMPAIGN RELATIONSHIPS BEGIN =====");
-
-        var campaigns = Traverse.Create(database)
-            .Field("allCampaigns")
-            .GetValue<List<ObjectDatabase.CampaignReference>>();
-
-        foreach (var campaignRef in campaigns)
-        {
-            CampaignBlueprint blueprint = campaignRef.campaign;
-
-            if (blueprint == null)
-                continue;
-
-            if (blueprint.GetCampaignType() != CampaignBlueprint.CampaignType.Story)
-                continue;
-
-            PlayerCharacter character = blueprint.GetPlayerCharacter();
-
-            string characterName =
-                character != null
-                    ? character.GetCharacterName()
-                    : "[NO CHARACTER]";
-
-            Logger.LogInfo("");
-            Logger.LogInfo($"CHARACTER: {characterName}");
-
-            Logger.LogInfo("  CONSULTANTS:");
-
-            foreach (var consultant in blueprint.GetStartingConsultants())
-            {
-                Logger.LogInfo(
-                    $"    - {consultant.GetDisplayName()}");
-            }
-
-            Logger.LogInfo("  PLANETS:");
-
-            foreach (var planet in blueprint.GetPlanetsUnlockedAtStart())
-            {
-                Logger.LogInfo(
-                    $"    - {planet.GetPlanetName()}");
-
-                foreach (string speciesId in planet.GetSpeciesList())
-                {
-                    Species species =
-                        database.GetSpeciesFromReference(speciesId);
-
-                    string speciesName =
-                        species != null
-                            ? species.speciesName
-                            : speciesId;
-
-                    Logger.LogInfo(
-                        $"        * {speciesName}");
-                }
-            }
-        }
-
-        Logger.LogInfo("===== STORY CAMPAIGN RELATIONSHIPS END =====");
-        // ====================================
+        int goal = Convert.ToInt32(ArchipelagoClient.SlotData["numberofgoldtrophiesrequired"]);
+        if (CheckedGoalLocations.Count >= goal)
+            ArchipelagoClient.Release();
     }
 }
 

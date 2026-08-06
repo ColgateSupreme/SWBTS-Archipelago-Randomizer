@@ -14,7 +14,7 @@ public class UILoginManager : MonoBehaviour
     private string password = "";
     private string statusMessage = "";
     private Rect windowRect = new Rect(Screen.width / 2 - 300, Screen.height / 2 - 250, 800, 700);
-    private static bool MouseOverWindow = false;
+    private static bool MouseOverWindow;
 
     // Aesthetic details for the console window
     private static GUIStyle buttonStyle;
@@ -94,7 +94,7 @@ public class UILoginManager : MonoBehaviour
 
     private void Update()
     {
-        if (UnityEngine.Input.GetKeyDown(KeyCode.F1) || Input.GetKeyDown(KeyCode.Backslash))
+        if (Input.GetKeyDown(KeyCode.F1) || Input.GetKeyDown(KeyCode.Backslash))
         {
             ToggleUI();
         }
@@ -117,7 +117,11 @@ public class UILoginManager : MonoBehaviour
                           ((ArchipelagoConsole.window.Contains(Event.current.mousePosition) || 
                             ArchipelagoConsole.CommandTextRect.Contains(Event.current.mousePosition)) &&
                            !ArchipelagoConsole.Hidden);
-        // Turn on the native cursor over the window
+        /*/DEBUGGING YAYYYYYYYYYYYYYYYYYY
+        Plugin.Logger.LogMessage(
+            $"Mouse {Event.current.mousePosition} Window {ArchipelagoConsole.window} Contains {ArchipelagoConsole.window.Contains(Event.current.mousePosition)}"
+        );
+        // Turn on the native cursor over the window*/
         if (showUI && MouseOverWindow && !Cursor.visible)
             Cursor.visible = true;
         else if ((!showUI || !MouseOverWindow) && Cursor.visible)
@@ -195,7 +199,7 @@ public class UILoginManager : MonoBehaviour
     {
         public static bool Prefix()
         {
-            if (UILoginManager.MouseOverWindow)
+            if (MouseOverWindow)
                 return false;
             return true;
         }
@@ -206,7 +210,7 @@ public class UILoginManager : MonoBehaviour
     {
         public static bool Prefix()
         {
-            if (UILoginManager.MouseOverWindow)
+            if (MouseOverWindow)
                 return false;
             return true;
         }
@@ -214,13 +218,28 @@ public class UILoginManager : MonoBehaviour
 
     // Turn off the game cursor when over the window
     [HarmonyPatch(typeof(UIMenuCursor), "ShouldDisplayCursor")]
-    public static class UIMenuCursorPatch
+    public static class UIMenuCursorDisplayPatch
     {
         public static bool Prefix(ref bool __result)
         {
-            if (UILoginManager.MouseOverWindow)
+            if (MouseOverWindow)
             {
                 __result = false;
+                return false;
+            }
+            return true;
+        }
+    }
+    
+    // Stop the native code from fighting to turn off the cursor every frame
+    [HarmonyPatch(typeof(UIMenuCursor), "Update")]
+    public static class UIMenuCursorPatch
+    {
+        public static bool Prefix(UIMenuCursor __instance)
+        {
+            if (MouseOverWindow)
+            {
+                Traverse.Create(__instance).Method("Refresh").GetValue(); // We can still let it refresh. As a treat.
                 return false;
             }
             return true;

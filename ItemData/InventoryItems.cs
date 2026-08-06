@@ -5,15 +5,21 @@ namespace SWBTS_AP.ItemData;
 
 public class InventoryItems
 {
-    private static int totalStockInventory = 1;
-    private static int totalShortInventory = 1;
+    public static int totalStockInventory = 1;
+    public static int totalShortInventory = 1;
 
     public static void GiveItem(string item)
     {
+        Plugin.Logger.LogInfo($"InventoryItems.GiveItem('{item}')");
+        Plugin.Logger.LogInfo($"Inventory Space: {totalStockInventory}");
+        Plugin.Logger.LogInfo($"Short Space: {totalShortInventory}");
         if (item == "Progressive Inventory Space")
             totalStockInventory++;
         if (item == "Progressive Short Capacity")
             totalShortInventory++;
+        Plugin.Logger.LogInfo($"AFTER:");
+        Plugin.Logger.LogInfo($"Inventory Space: {totalStockInventory}");
+        Plugin.Logger.LogInfo($"Short Space: {totalShortInventory}");
     }
     
     [HarmonyPatch(typeof(CampaignState), "GetNumberOfColumnsPlayerCanBuy")]

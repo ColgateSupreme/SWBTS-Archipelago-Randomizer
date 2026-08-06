@@ -9,6 +9,8 @@ public class ArchipelagoData
     public string SlotName;
     public string Password;
     public int Index;
+    
+    public int NumberOfGoldTrophiesRequired;
 
     public List<long> CheckedLocations;
 
@@ -55,5 +57,14 @@ public class ArchipelagoData
     public override string ToString()
     {
         return JsonConvert.SerializeObject(this);
+    }
+    
+    /// <summary>
+    /// returns the seed of the currently connected server slot. Can be used to access save file data for the correct AP session.
+    /// </summary>
+    /// <returns> String </returns>
+    public string GetCurrentSeed()
+    {
+        return seed;
     }
 }

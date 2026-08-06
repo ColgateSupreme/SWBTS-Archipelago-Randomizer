@@ -19,6 +19,7 @@ public class HelperItems
 
     private static void BullMarketHelperEffect()
     {
+        /*
         GameSceneManager gameSceneManager = GameManager.instance.gameSceneManager;
         Baby baby = gameSceneManager.GetDayManager().GetTargetedDailyBaby();
         int currentTick = gameSceneManager.GetStateManager().GetTradingState().GetCurrentTick();
@@ -30,6 +31,7 @@ public class HelperItems
                 tick.rawValue = tick.rawValue + valueChange; // Increase market value by 40%
         }
         baby.SetStockValueStats();
+        */
     }
 
     [HarmonyPatch(typeof(CampaignBlueprint), "GetStartingFunds")]

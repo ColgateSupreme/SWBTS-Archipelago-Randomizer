@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using Archipelago.MultiClient.Net.BounceFeatures.DeathLink;
 using BepInEx;
+using HarmonyLib;
+using Random = System.Random;
 
 namespace SWBTS_AP;
 
@@ -11,6 +13,9 @@ public class DeathLinkHandler
     private string slotName;
     private readonly DeathLinkService service;
     private readonly Queue<DeathLink> deathLinks = new();
+    private readonly Random random = new();
+    private static bool deathLinkTriggered = false;
+    private static DeathLinkHandler instance;
 
     /// <summary>
     /// instantiates our death link handler, sets up the hook for receiving death links, and enables death link if needed
@@ -20,6 +25,7 @@ public class DeathLinkHandler
     /// <param name="enableDeathLink">Whether we should enable death link or not on startup</param>
     public DeathLinkHandler(DeathLinkService deathLinkService, string name, bool enableDeathLink = false)
     {
+        instance = this;
         service = deathLinkService;
         service.OnDeathLinkReceived += DeathLinkReceived;
         slotName = name;
@@ -75,6 +81,13 @@ public class DeathLinkHandler
             var cause = deathLink.Cause.IsNullOrWhiteSpace() ? GetDeathLinkCause(deathLink) : deathLink.Cause;
 
             //TODO kill the player
+            deathLinkTriggered = true;
+            GameManager.instance.campaignManager.GetActiveCampaign().KillPlayer();
+            deathLinkTriggered = false;
+            /* SOMETHING LIKE THIS
+            CampaignState campaignState = GameManager.instance?.campaignManager?.GetActiveCampaign();
+            if (campaignState != null)
+                campaignState.KillPlayer(); */
             Plugin.Logger.LogMessage(cause);
         }
         catch (Exception e)
@@ -103,9 +116,9 @@ public class DeathLinkHandler
             if (!deathLinkEnabled) return;
 
             Plugin.Logger.LogMessage("sharing your death...");
-
-            // add the cause here
-            var linkToSend = new DeathLink(slotName);
+            
+            var deathCause = deathMessages[random.Next(deathMessages.Length)];
+            var linkToSend = new DeathLink(slotName, deathCause);
 
             service.SendDeathLink(linkToSend);
         }
@@ -122,4 +135,16 @@ public class DeathLinkHandler
         "drank Glepple tranquilizer",
         "was sued by HestCorp",
     };
+
+    [HarmonyPatch(typeof(CampaignState), "KillPlayer")]
+    public static class KillPlayerPatch
+    {
+        public static void Postfix()
+        {
+            if (!deathLinkTriggered)
+            {
+                instance.SendDeathLink();
+            }
+        }
+    }
 }

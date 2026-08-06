@@ -1,3 +1,4 @@
+using BandoWare.GameplayTags;
 using HarmonyLib;
 using SWBTS_AP.LocationData;
 
@@ -20,7 +21,6 @@ static class AdvanceDayPatch
         string dayEndLocation = $"Complete Day {dayEnded} ({currentCharacterName})";
         if (dayEnded > 0)
             Plugin.CheckLocation(dayEndLocation);
-        Plugin.InfoDump();
     }
 }
 
@@ -46,6 +46,8 @@ static class CreateCompletionStatePatch
                     Plugin.CheckLocation($"Bronze Trophy ({currentCharacterName})");
                     Plugin.CheckLocation($"Silver Trophy ({currentCharacterName})");
                     Plugin.CheckLocation($"Gold Trophy ({currentCharacterName})");
+                    Plugin.CheckedGoalLocations.Add($"Gold Trophy ({currentCharacterName})");
+                    Plugin.CheckGoalStatus();
                     break;
                 case CampaignBlueprint.GoalTier.Silver:
                     Plugin.CheckLocation($"Bronze Trophy ({currentCharacterName})");
@@ -56,5 +58,6 @@ static class CreateCompletionStatePatch
                     break;
             }
         }
+        GameManager.instance.saveSystem.SaveAllData(); // The game is dumb and saves before this method finishes but after creating the completion state, so we have to save again
     }
 }

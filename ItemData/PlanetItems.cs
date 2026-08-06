@@ -5,7 +5,7 @@ namespace SWBTS_AP.ItemData;
 
 public class PlanetItems
 {
-    private static readonly HashSet<string> UnlockedPlanets = new()
+    public static HashSet<string> UnlockedPlanets = new()
     {
         "AOR286-4"
     };

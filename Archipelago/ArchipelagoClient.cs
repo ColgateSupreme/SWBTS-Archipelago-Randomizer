@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Linq;
+using System.Text;
 using System.Threading;
 using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.BounceFeatures.DeathLink;
@@ -26,6 +27,9 @@ public class ArchipelagoClient
     private DeathLinkHandler DeathLinkHandler;
     private ArchipelagoSession session;
     private readonly ConcurrentQueue<long> locationsToCheck = new();
+    public static Dictionary<string, object> SlotData = new();
+    public static string seed;
+    public static readonly Queue<(long index, string item)> PendingItems = new();
 
     /// <summary>
     /// call to connect to an Archipelago session. Connection info should already be set up on ServerData
@@ -55,7 +59,7 @@ public class ArchipelagoClient
     /// </summary>
     private void SetupSession()
     {
-        session.MessageLog.OnMessageReceived += message => ArchipelagoConsole.LogMessage(message.ToString());
+        session.MessageLog.OnMessageReceived += OnMessageReceived;
         session.Items.ItemReceived += OnItemReceived;
         session.Socket.ErrorReceived += OnSessionErrorReceived;
         session.Socket.SocketClosed += OnSessionSocketClosed;
@@ -100,6 +104,8 @@ public class ArchipelagoClient
             var success = (LoginSuccessful)result;
 
             ServerData.SetupSession(success.SlotData, session.RoomState.Seed);
+            seed = session.RoomState.Seed;
+            ArchipelagoSaveHelper.ReadSaveData(session.RoomState.Seed);
             Authenticated = true;
 
             DeathLinkHandler = new(session.CreateDeathLinkService(), ServerData.SlotName);
@@ -108,6 +114,8 @@ public class ArchipelagoClient
 #else
             session.Locations.CompleteLocationChecksAsync(ServerData.CheckedLocations.ToArray());
 #endif
+            SlotData = session.DataStorage.GetSlotData();
+            
             outText = $"Successfully connected to {ServerData.Uri} as {ServerData.SlotName}!";
             
             ArchipelagoConsole.LogMessage(outText);
@@ -135,11 +143,15 @@ public class ArchipelagoClient
     public void Disconnect()
     {
         Plugin.Logger.LogDebug("disconnecting from server...");
+
+        if (session == null)
+            return;
 #if NET35
         session?.Socket.Disconnect();
 #else
         session?.Socket.DisconnectAsync();
 #endif
+        session.MessageLog.OnMessageReceived -= OnMessageReceived;
         session = null;
         Authenticated = false;
     }
@@ -155,13 +167,52 @@ public class ArchipelagoClient
     /// <param name="helper">item helper which we can grab our item from</param>
     private void OnItemReceived(ReceivedItemsHelper helper)
     {
+        Plugin.Logger.LogInfo(
+            $"OnItemReceived: helper.Index={helper.Index}, " +
+            $"ServerData.Index={ServerData.Index}, " +
+            $"LastChecked={Plugin.LastCheckedItemIndex}");
         if (helper.Index <= ServerData.Index) return;
+        if (helper.Index <= Plugin.LastCheckedItemIndex)
+        {
+            helper.DequeueItem(); // stale item, trash it
+            return;
+        }
         var receivedItem = helper.DequeueItem();
         var itemName = receivedItem.ItemName ?? $"Item: {receivedItem.ItemId}";
         ServerData.Index++;
-        ItemHandler.GiveItem(itemName);
+
+        // If the save hasn't finished loading, don't add yet!
+        if (ArchipelagoSaveHelper.LoadingSave)
+        {
+            Plugin.Logger.LogInfo("Skipped! Still Loading.");
+            PendingItems.Enqueue((helper.Index, itemName));
+        }
+        else
+        {
+            Plugin.Logger.LogInfo("Finished loading. Applying Item");
+            ItemHandler.GiveItem(itemName);
+            Plugin.LastCheckedItemIndex = helper.Index; // For saving
+        }
         // if items can be received while in an invalid state for actually handling them, they can be placed in a local
         // queue/collection to be handled later
+    }
+    
+    private void OnMessageReceived(LogMessage message)
+    {
+        if (message.Parts.Length == 1)
+        {
+            ArchipelagoConsole.LogMessage(message.Parts[0].Text);
+            return;
+        }
+
+        StringBuilder builder = new();
+
+        foreach (var part in message.Parts)
+        {
+            builder.Append($"<color={ArchipelagoConsole.GetColorHex(part.PaletteColor)}>{part.Text}</color>");
+        }
+
+        ArchipelagoConsole.LogMessage(builder.ToString());
     }
 
     /// <summary>
@@ -196,4 +247,15 @@ public class ArchipelagoClient
         session.Locations.CompleteLocationChecks(id);
     }
     
+    public static void FinishLoading()
+    {
+        while (PendingItems.Count > 0)
+        {
+            var (index, item) = PendingItems.Dequeue();
+            if (index <= Plugin.LastCheckedItemIndex)
+                return;
+            ItemHandler.GiveItem(item);
+            Plugin.LastCheckedItemIndex = (int)index; // For saving
+        }
+    }
 }

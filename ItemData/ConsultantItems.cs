@@ -5,7 +5,7 @@ namespace SWBTS_AP.ItemData;
 
 public class ConsultantItems
 {
-    private static readonly HashSet<string> UnlockedConsultants = new();
+    public static HashSet<string> UnlockedConsultants = new();
 
     public static void GiveItem(string item)
     {
