@@ -62,34 +62,33 @@ item_table_consultants: Dict[str, ItemData] = {
     "Unlock Consultant: Representative Bobbo": ItemData(base_item_id + 34, True),
     "Unlock Consultant: Chad Shakespeare": ItemData(base_item_id + 35, True),
     "Unlock Consultant: Arbiter Filigree": ItemData(base_item_id + 36, True),
-    "Unlock Consultant: Frickin' Redacted": ItemData(base_item_id + 37, True),
-    "Unlock Consultant: Confused Jampus": ItemData(base_item_id + 38, True),
-    "Unlock Consultant: Economic Assessor Lorton": ItemData(base_item_id + 39, True),
-    "Unlock Consultant: Farmer Popkin": ItemData(base_item_id + 40, True),
-    "Unlock Consultant: Soup Starstream": ItemData(base_item_id + 41, True),
-    "Unlock Consultant: SWARM BABY LOVE FOREVER": ItemData(base_item_id + 42, True),
-    "Unlock Consultant: Weaver": ItemData(base_item_id + 43, True),
-    "Unlock Consultant: Woohoo Charlie": ItemData(base_item_id + 44, True),
-    "Unlock Consultant: Thought Leader Yugon": ItemData(base_item_id + 45, True),
-    "Unlock Consultant: Ex-Cultist Nilla": ItemData(base_item_id + 46, True),
+    "Unlock Consultant: Confused Jampus": ItemData(base_item_id + 37, True),
+    "Unlock Consultant: Economic Assessor Lorton": ItemData(base_item_id + 38, True),
+    "Unlock Consultant: Farmer Popkin": ItemData(base_item_id + 39, True),
+    "Unlock Consultant: Soup Starstream": ItemData(base_item_id + 40, True),
+    "Unlock Consultant: SWARM BABY LOVE FOREVER": ItemData(base_item_id + 41, True),
+    "Unlock Consultant: Weaver": ItemData(base_item_id + 42, True),
+    "Unlock Consultant: Woohoo Charlie": ItemData(base_item_id + 43, True),
+    "Unlock Consultant: Thought Leader Yugon": ItemData(base_item_id + 44, True),
+    "Unlock Consultant: Ex-Cultist Nilla": ItemData(base_item_id + 45, True),
 }
 
 item_table_traps: Dict[str, ItemData] = {
-    "Static Trap": ItemData(base_item_id + 47, False, False, True),
-    "Gravity Trap": ItemData(base_item_id + 48, False, False, True),
-    "Bear Trap": ItemData(base_item_id + 49, False, False, True),
-    "Panic Sale Trap": ItemData(base_item_id + 50, False, False, True),
-    "Short Trap": ItemData(base_item_id + 51, False, False, True),
+    "Static Trap": ItemData(base_item_id + 46, False, False, True),
+    "Gravity Trap": ItemData(base_item_id + 47, False, False, True),
+    "Bear Trap": ItemData(base_item_id + 48, False, False, True),
+    "Panic Sale Trap": ItemData(base_item_id + 49, False, False, True),
+    "Short Trap": ItemData(base_item_id + 50, False, False, True),
 }
 
 item_table_helpers: Dict[str, ItemData] = {
-    "Credit Helper": ItemData(base_item_id + 52, False),
-    "Bull Helper": ItemData(base_item_id + 53, False),
+    "Credit Helper": ItemData(base_item_id + 51, False),
+    "Bull Helper": ItemData(base_item_id + 52, False),
 }
 
 item_table_inventory: Dict[str, ItemData] = {
-    "Progressive Inventory Space": ItemData(base_item_id + 54, True),
-    "Progressive Short Capacity": ItemData(base_item_id + 55, True),
+    "Progressive Inventory Space": ItemData(base_item_id + 53, True),
+    "Progressive Short Capacity": ItemData(base_item_id + 54, True),
 }
 
 # event items here

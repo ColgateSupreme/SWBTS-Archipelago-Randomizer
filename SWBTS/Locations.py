@@ -21,51 +21,50 @@ location_table_consultants = {
     "Hire Consultant: Representative Bobbo": 8,
     "Hire Consultant: Chad Shakespeare": 9,
     "Hire Consultant: Arbiter Filigree": 10,
-    "Hire Consultant: Frickin' Redacted": 11,
-    "Hire Consultant: Confused Jampus": 12,
-    "Hire Consultant: Economic Assessor Lorton": 13,
-    "Hire Consultant: Farmer Popkin": 14,
-    "Hire Consultant: Soup Starstream": 15,
-    "Hire Consultant: SWARM BABY LOVE FOREVER": 16,
-    "Hire Consultant: Weaver": 17,
-    "Hire Consultant: Woohoo Charlie": 18,
-    "Hire Consultant: Thought Leader Yugon": 19,
-    "Hire Consultant: Ex-Cultist Nilla": 20,
+    "Hire Consultant: Confused Jampus": 11,
+    "Hire Consultant: Economic Assessor Lorton": 12,
+    "Hire Consultant: Farmer Popkin": 13,
+    "Hire Consultant: Soup Starstream": 14,
+    "Hire Consultant: SWARM BABY LOVE FOREVER": 15,
+    "Hire Consultant: Weaver": 16,
+    "Hire Consultant: Woohoo Charlie": 17,
+    "Hire Consultant: Thought Leader Yugon": 18,
+    "Hire Consultant: Ex-Cultist Nilla": 19,
 }
 
 location_table_species = {
-    "Trade Species: Fuzz": 21,
-    "Trade Species: Gel": 22,
-    "Trade Species: Greyling": 23,
-    "Trade Species: Insectoid": 24,
-    "Trade Species: Tentaculoid": 25,
-    "Trade Species: Flatwing": 26,
-    "Trade Species: Organic": 27,
-    "Trade Species: Robot": 28,
-    "Trade Species: Igneous": 29,
+    "Trade Species: Fuzz": 20,
+    "Trade Species: Gel": 21,
+    "Trade Species: Greyling": 22,
+    "Trade Species: Insectoid": 23,
+    "Trade Species: Tentaculoid": 24,
+    "Trade Species: Flatwing": 25,
+    "Trade Species: Organic": 26,
+    "Trade Species: Robot": 27,
+    "Trade Species: Igneous": 28,
 }
 
 location_table_wealth = {
-    "Wealth: Earn 10000 Credits": 30,
-    "Wealth: Earn 100000 Credits": 31,
-    "Wealth: Earn 1000000 Credits": 32,
-    "Wealth: Earn 10000000 Credits": 33,
-    "Wealth: Earn 100000000 Credits": 34,
-    "Wealth: Earn 1000000000 Credits": 35,
-    "Go Bankrupt": 36,
-    "Day Profit: First Profitable Day": 37,
-    "Day Profit: Double Your Wealth": 38,
-    "Day Profit: Triple Your Wealth": 39,
-    "Day Profit: Quintuple Your Wealth": 40,
+    "Wealth: Earn 10000 Credits": 29,
+    "Wealth: Earn 100000 Credits": 30,
+    "Wealth: Earn 1000000 Credits": 31,
+    "Wealth: Earn 10000000 Credits": 32,
+    "Wealth: Earn 100000000 Credits": 33,
+    "Wealth: Earn 1000000000 Credits": 34,
+    "Go Bankrupt": 35,
+    "Day Profit: First Profitable Day": 36,
+    "Day Profit: Double Your Wealth": 37,
+    "Day Profit: Triple Your Wealth": 38,
+    "Day Profit: Quintuple Your Wealth": 39,
 }
 
 location_table_trades = {
-    "Trade Profit: Earn 1000 Credits": 41,
-    "Trade Profit: Earn 10000 Credits": 42,
-    "Trade Profit: Earn 100000 Credits": 43,
-    "Trade Loss: Lose 1000 Credits": 44,
-    "Trade Loss: Lose 10000 Credits": 45,
-    "Trade Loss: Lose 100000 Credits": 46,
+    "Trade Profit: Earn 1000 Credits": 40,
+    "Trade Profit: Earn 10000 Credits": 41,
+    "Trade Profit: Earn 100000 Credits": 42,
+    "Trade Loss: Lose 1000 Credits": 43,
+    "Trade Loss: Lose 10000 Credits": 44,
+    "Trade Loss: Lose 100000 Credits": 45,
 }
 
 campaign_data = {
@@ -85,7 +84,7 @@ campaign_data = {
     "CAMPAIGNM": ("Wenbill's Nightmare", 10),
 }
 
-location_id_index = 47
+location_id_index = 46
 location_table_campaigns = {}
 
 for _, (name, days) in campaign_data.items():
