@@ -31,15 +31,15 @@ class SWBTSAP(World):
         Regions.create_and_connect_regions(self)
         Locations.create_all_locations(self)
 
-    #def set_rules(self) -> None:
-    #    rules.set_all_rules(self)
+    def set_rules(self) -> None:
+        Rules.set_all_rules(self)
 
     def create_items(self) -> None:
         Items.create_all_items(self)
 
 
     def create_item(self, name: str):
-        return Items.SWBTWSItem(name, self.player)
+        return Items.SWBTSItem(name, self.player)
     def get_filler_item_name(self) -> str:
         return Items.get_random_filler_item_name(self)
 

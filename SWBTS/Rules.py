@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from rule_builder.options import OptionFilter
-from rule_builder.rules import Has, HasAll, Rule
+from rule_builder.rules import Has, HasAll, HasFromListUnique, Rule, True_
 
 from .Options import NumberOfGoldTrophiesRequired
 from .Items import event_item_table
@@ -12,14 +12,14 @@ if TYPE_CHECKING:
     from .World import SWBTSAP
 
 def _has_enough_trophies(world: SWBTSAP, goal: int):
-    count = sum(Has(event_item, world.player) for event_item in event_item_table)
-    return count >= goal
+    event_item_list = tuple(event_item_table.keys())
+    return HasFromListUnique(event_item_list, count=goal)
 
 # ADD RULES HERE ONCE THERE ARE ACTUAL ITEMS
 def set_all_rules(world: SWBTSAP) -> None:
     set_all_entrance_rules(world)
     set_all_location_rules(world)
-    set_completion_condition(world, NumberOfGoldTrophiesRequired)
+    set_completion_condition(world, world.options.numberofgoldtrophiesrequired.value)
 
 def set_all_entrance_rules(world: SWBTSAP) -> None:
     # We've already set our campaign entrance rules in regions.py, but if we add more regions we'll handle that here
@@ -121,89 +121,141 @@ def set_all_location_rules(world: SWBTSAP) -> None:
     # Campaign Access Logic
     # Needs the player to have any one of the planets that can access that campaign (so they can actually start a day)
     can_play_mr_zip_it = (
-        can_access_gooble_gibby
-        | can_access_sequa_lux
+        Has("Unlock Campaign: Mr. Zip It") 
+        & (
+            Has("Unlock Planet: Gooble Gibby")
+            | Has("Unlock Planet: Sequa Lux")
+        )
     )
+
     can_play_wenbill = (
-        can_access_cantor_vantis
-        | can_access_monto_classica_mxv
-        | can_access_rimos_7
-        | can_access_sequa_lux
+        Has("Unlock Campaign: Wenbill")
+        & (
+            Has("Unlock Planet: Cantor Vantis")
+            | Has("Unlock Planet: MONTO CLASSICA MXV")
+            | Has("Unlock Planet: Rimos-7")
+            | Has("Unlock Planet: Sequa Lux")
+        )
     )
+
     can_play_holmit_miskie = (
-        can_access_cantor_vantis
-        | can_access_gooble_gibby
-        | can_access_infernus_axion
-        | can_access_monto_classica_mxv
-        | can_access_rimos_7
+        Has("Unlock Campaign: Holmit Miskie")
+        & (
+            Has("Unlock Planet: Cantor Vantis")
+            | Has("Unlock Planet: Gooble Gibby")
+            | Has("Unlock Planet: Infernus Axion")
+            | Has("Unlock Planet: MONTO CLASSICA MXV")
+            | Has("Unlock Planet: Rimos-7")
+        )
     )
+
     can_play_nuria_voll = (
-        can_access_gooble_gibby
-        | can_access_monto_classica_mxv
-        | can_access_sequa_lux
+        Has("Unlock Campaign: Nuria Voll")
+        & (
+            Has("Unlock Planet: Gooble Gibby")
+            | Has("Unlock Planet: MONTO CLASSICA MXV")
+            | Has("Unlock Planet: Sequa Lux")
+        )
     )
+
     can_play_rep_hoddle = (
-        can_access_cantor_vantis
-        | can_access_gooble_gibby
-        | can_access_infernus_axion
-        | can_access_sequa_lux
+        Has("Unlock Campaign: Rep. Hoddle")
+        & (
+            Has("Unlock Planet: Cantor Vantis")
+            | Has("Unlock Planet: Gooble Gibby")
+            | Has("Unlock Planet: Infernus Axion")
+            | Has("Unlock Planet: Sequa Lux")
+        )
     )
+
     can_play_bho_maximum = (
-        can_access_cantor_vantis
-        | can_access_gooble_gibby
-        | can_access_infernus_axion
-        | can_access_monto_classica_mxv
-        | can_access_sequa_lux
+        Has("Unlock Campaign: B'ho Maximum")
+        & (
+            Has("Unlock Planet: Cantor Vantis")
+            | Has("Unlock Planet: Gooble Gibby")
+            | Has("Unlock Planet: Infernus Axion")
+            | Has("Unlock Planet: MONTO CLASSICA MXV")
+            | Has("Unlock Planet: Sequa Lux")
+        )
     )
+
     can_play_fulds = (
-        can_access_cantor_vantis
-        | can_access_gooble_gibby
-        | can_access_infernus_axion
-        | can_access_monto_classica_mxv
-        | can_access_sequa_lux
+        Has("Unlock Campaign: Fulds")
+        & (
+            Has("Unlock Planet: Cantor Vantis")
+            | Has("Unlock Planet: Gooble Gibby")
+            | Has("Unlock Planet: Infernus Axion")
+            | Has("Unlock Planet: MONTO CLASSICA MXV")
+            | Has("Unlock Planet: Sequa Lux")
+        )
     )
+
     can_play_avett_clime = (
-        can_access_cantor_vantis
-        | can_access_gooble_gibby
-        | can_access_infernus_axion
-        | can_access_monto_classica_mxv
-        | can_access_rimos_7
-        | can_access_sequa_lux
+        Has("Unlock Campaign: Avett Clime")
+        & (
+            Has("Unlock Planet: Cantor Vantis")
+            | Has("Unlock Planet: Gooble Gibby")
+            | Has("Unlock Planet: Infernus Axion")
+            | Has("Unlock Planet: MONTO CLASSICA MXV")
+            | Has("Unlock Planet: Rimos-7")
+            | Has("Unlock Planet: Sequa Lux")
+        )
     )
+
     can_play_citizen_grumble = (
-        can_access_gooble_gibby
-        | can_access_monto_classica_mxv
-        | can_access_rimos_7
-        | can_access_sequa_lux
+        Has("Unlock Campaign: Citizen Grumble")
+        & (
+            Has("Unlock Planet: Gooble Gibby")
+            | Has("Unlock Planet: MONTO CLASSICA MXV")
+            | Has("Unlock Planet: Rimos-7")
+            | Has("Unlock Planet: Sequa Lux")
+        )
     )
+
     can_play_wengrave_shup = (
-        can_access_cantor_vantis
-        | can_access_gooble_gibby
-        | can_access_infernus_axion
-        | can_access_monto_classica_mxv
-        | can_access_rimos_7
-        | can_access_sequa_lux
+        Has("Unlock Campaign: Wengrave Shup")
+        & (
+            Has("Unlock Planet: Cantor Vantis")
+            | Has("Unlock Planet: Gooble Gibby")
+            | Has("Unlock Planet: Infernus Axion")
+            | Has("Unlock Planet: MONTO CLASSICA MXV")
+            | Has("Unlock Planet: Rimos-7")
+            | Has("Unlock Planet: Sequa Lux")
+        )
     )
+
     can_play_xx_terror23_xx = (
-        can_access_cantor_vantis
-        | can_access_infernus_axion
-        | can_access_monto_classica_mxv
-        | can_access_rimos_7
+        Has("Unlock Campaign: xX_Terror23_Xx")
+        & (
+            Has("Unlock Planet: Cantor Vantis")
+            | Has("Unlock Planet: Infernus Axion")
+            | Has("Unlock Planet: MONTO CLASSICA MXV")
+            | Has("Unlock Planet: Rimos-7")
+        )
     )
+
     can_play_wenbills_nightmare = (
-        can_access_cantor_vantis
-        | can_access_infernus_axion
-        | can_access_monto_classica_mxv
-        | can_access_rimos_7
-        | can_access_sequa_lux
+        Has("Unlock Campaign: Wenbill's Nightmare")
+        & (
+            Has("Unlock Planet: Cantor Vantis")
+            | Has("Unlock Planet: Infernus Axion")
+            | Has("Unlock Planet: MONTO CLASSICA MXV")
+            | Has("Unlock Planet: Rimos-7")
+            | Has("Unlock Planet: Sequa Lux")
+        )
     )
+
     can_play_grob_olk = (
-        can_access_cantor_vantis
-        | can_access_gooble_gibby
-        | can_access_monto_classica_mxv
-        | can_access_rimos_7
-        | can_access_sequa_lux
+        Has("Unlock Campaign: Grob Olk")
+        & (
+            Has("Unlock Planet: Cantor Vantis")
+            | Has("Unlock Planet: Gooble Gibby")
+            | Has("Unlock Planet: MONTO CLASSICA MXV")
+            | Has("Unlock Planet: Rimos-7")
+            | Has("Unlock Planet: Sequa Lux")
+        )
     )
+
 
     # Consultant unlock logic
     # Needs the player to have the consultant and any of the characters that can hire them
@@ -211,19 +263,19 @@ def set_all_location_rules(world: SWBTSAP) -> None:
     can_access_arbiter_filigree = (
         Has("Unlock Consultant: Arbiter Filigree")
         & (
-            (Has("Unlock Campaign: Mr. Zip It") & can_play_mr_zip_it)
-            | (Has("Unlock Campaign: B'ho Maximum") & can_play_bho_maximum)
-            | (Has("Unlock Campaign: Citizen Grumble") & can_play_citizen_grumble)
-            | (Has("Unlock Campaign: Wenbill's Nightmare") & can_play_wenbills_nightmare)
+            can_play_mr_zip_it
+            | can_play_bho_maximum
+            | can_play_citizen_grumble
+            | can_play_wenbills_nightmare
         )
     )
     can_access_chad_shakespeare = (
         Has("Unlock Consultant: Chad Shakespeare")
         & (
-            (Has("Unlock Campaign: Mr. Zip It") & can_play_mr_zip_it)
-            | (Has("Unlock Campaign: Nuria Voll") & can_play_nuria_voll)
-            | (Has("Unlock Campaign: Rep. Hoddle") & can_play_rep_hoddle)
-            | (Has("Unlock Campaign: Wengrave Shup") & can_play_wengrave_shup)
+            can_play_mr_zip_it
+            | can_play_nuria_voll
+            | can_play_rep_hoddle
+            | can_play_wengrave_shup
         )
     )
     can_access_confused_jampus = (
@@ -232,15 +284,15 @@ def set_all_location_rules(world: SWBTSAP) -> None:
     can_access_economic_assessor_lorton = (
         Has("Unlock Consultant: Economic Assessor Lorton")
         & (
-            (Has("Unlock Campaign: Rep. Hoddle") & can_play_rep_hoddle)
-            | (Has("Unlock Campaign: B'ho Maximum") & can_play_bho_maximum)
+            can_play_rep_hoddle
+            | can_play_bho_maximum
         )
     )
     can_access_ex_cultist_nilla = (
         Has("Unlock Consultant: Ex-Cultist Nilla")
         & (
-            (Has("Unlock Campaign: B'ho Maximum") & can_play_bho_maximum)
-            | (Has("Unlock Campaign: Wenbill's Nightmare") & can_play_wenbills_nightmare)
+            can_play_bho_maximum
+            | can_play_wenbills_nightmare
         )
     )
     can_access_farmer_popkin = (
@@ -249,77 +301,77 @@ def set_all_location_rules(world: SWBTSAP) -> None:
     can_access_representative_bobbo = (
         Has("Unlock Consultant: Representative Bobbo")
         & (
-            (Has("Unlock Campaign: Holmit Miskie") & can_play_holmit_miskie)
-            | (Has("Unlock Campaign: Nuria Voll") & can_play_nuria_voll)
-            | (Has("Unlock Campaign: B'ho Maximum") & can_play_bho_maximum)
-            | (Has("Unlock Campaign: xX_Terror23_Xx") & can_play_xx_terror23_xx)
+            can_play_holmit_miskie
+            | can_play_nuria_voll
+            | can_play_bho_maximum
+            | can_play_xx_terror23_xx
         )
     )
     can_access_soup_starstream = (
         Has("Unlock Consultant: Soup Starstream")
         & (
-            (Has("Unlock Campaign: Mr. Zip It") & can_play_mr_zip_it)
-            | (Has("Unlock Campaign: Rep. Hoddle") & can_play_rep_hoddle)
-            | (Has("Unlock Campaign: Avett Clime") & can_play_avett_clime)
-            | (Has("Unlock Campaign: Wenbill's Nightmare") & can_play_wenbills_nightmare)
+            can_play_mr_zip_it
+            | can_play_rep_hoddle
+            | can_play_avett_clime
+            | can_play_wenbills_nightmare
         )
     )
     can_access_swarm_baby_love_forever = (
         Has("Unlock Consultant: SWARM BABY LOVE FOREVER")
         & (
-            (Has("Unlock Campaign: Wenbill") & can_play_wenbill)
-            | (Has("Unlock Campaign: Holmit Miskie") & can_play_holmit_miskie)
-            | (Has("Unlock Campaign: Nuria Voll") & can_play_nuria_voll)
-            | (Has("Unlock Campaign: Fulds") & can_play_fulds)
-            | (Has("Unlock Campaign: Wengrave Shup") & can_play_wengrave_shup)
-            | (Has("Unlock Campaign: Wenbill's Nightmare") & can_play_wenbills_nightmare)
+            can_play_wenbill
+            | can_play_holmit_miskie
+            | can_play_nuria_voll
+            | can_play_fulds
+            | can_play_wengrave_shup
+            | can_play_wenbills_nightmare
         )
     )
     can_access_thought_leader_yugon = (
         Has("Unlock Consultant: Thought Leader Yugon")
         & (
-            (Has("Unlock Campaign: Nuria Voll") & can_play_nuria_voll)
-            | (Has("Unlock Campaign: Rep. Hoddle") & can_play_rep_hoddle)
-            | (Has("Unlock Campaign: Fulds") & can_play_fulds)
-            | (Has("Unlock Campaign: Avett Clime") & can_play_avett_clime)
-            | (Has("Unlock Campaign: Citizen Grumble") & can_play_citizen_grumble)
+            can_play_nuria_voll
+            | can_play_rep_hoddle
+            | can_play_fulds
+            | can_play_avett_clime
+            | can_play_citizen_grumble
         )
     )
     can_access_weaver = (
         Has("Unlock Consultant: Weaver")
         & (
-            (Has("Unlock Campaign: Holmit Miskie") & can_play_holmit_miskie)
-            | (Has("Unlock Campaign: Rep. Hoddle") & can_play_rep_hoddle)
-            | (Has("Unlock Campaign: Fulds") & can_play_fulds)
-            | (Has("Unlock Campaign: Wengrave Shup") & can_play_wengrave_shup)
-            | (Has("Unlock Campaign: Avett Clime") & can_play_avett_clime)
-            | (Has("Unlock Campaign: Citizen Grumble") & can_play_citizen_grumble)
+            can_play_holmit_miskie
+            | can_play_rep_hoddle
+            | can_play_fulds
+            | can_play_wengrave_shup
+            | can_play_avett_clime
+            | can_play_citizen_grumble
         )
     )
     can_access_woohoo_charlie = (
         Has("Unlock Consultant: Woohoo Charlie")
         & (
-            (Has("Unlock Campaign: Mr. Zip It") & can_play_mr_zip_it)
-            | (Has("Unlock Campaign: Wenbill") & can_play_wenbill)
-            | (Has("Unlock Campaign: Grob Olk") & can_play_grob_olk)
-            | (Has("Unlock Campaign: B'ho Maximum") & can_play_bho_maximum)
-            | (Has("Unlock Campaign: Fulds") & can_play_fulds)
-            | (Has("Unlock Campaign: Wenbill's Nightmare") & can_play_wenbills_nightmare)
-            | (Has("Unlock Campaign: xX_Terror23_Xx") & can_play_xx_terror23_xx)
+            can_play_mr_zip_it
+            | can_play_wenbill
+            | can_play_grob_olk
+            | can_play_bho_maximum
+            | can_play_fulds
+            | can_play_wenbills_nightmare
+            | can_play_xx_terror23_xx
         )
     )
 
     # Species Access Logic
     # Requires access to the planets which house those species
     can_access_fuzzy_species = (can_access_gooble_gibby | can_access_monto_classica_mxv | can_access_rimos_7)
-    can_access_insectoid_species = (can_access_monto_classica_mxv | can_access_aor286_4)
+    can_access_insectoid_species = True_()
     can_access_robot_species = (can_access_rimos_7 | can_access_sequa_lux | can_access_cantor_vantis)
     can_access_gelatinous_species = (can_access_rimos_7 | can_access_sequa_lux | can_access_cantor_vantis)
     can_access_monster_species = (can_access_monto_classica_mxv)
     can_access_rock_species = (can_access_infernus_axion)
     can_access_pancake_species = (can_access_rimos_7 | can_access_sequa_lux | can_access_cantor_vantis)
     can_access_grey_species = (can_access_gooble_gibby | can_access_rimos_7 | can_access_cantor_vantis)
-    can_access_plant_species = (can_access_monto_classica_mxv | can_access_aor286_4) 
+    can_access_plant_species = True_()
 
     # APPLY LOGIC TO PLANETS
     visit_aor286_4 = world.get_location("Visit Planet: AOR286-4")
@@ -383,48 +435,48 @@ def set_all_location_rules(world: SWBTSAP) -> None:
 
     # APPLY LOGIC TO WEALTH and TRADES
     earn_10000_credits = world.get_location("Wealth: Earn 10000 Credits") #10,000 credits
-    world.set_rule(earn_10000_credits, lambda state: state.count("Progressive Inventory Space", world.player) >= 1)
+    world.set_rule(earn_10000_credits, Has("Progressive Inventory Space"))
 
     earn_100000_credits = world.get_location("Wealth: Earn 100000 Credits") #100,000 credits
-    world.set_rule(earn_100000_credits, lambda state: (state.count("Progressive Inventory Space", world.player) >= 3) | (state.has("Unlock Campaign: Wengrave Shup", world.player) & can_play_wengrave_shup) \
-    | (state.has("Unlock Campaign: xX_Terror23_Xx", world.player) & can_play_xx_terror23_xx))
+    world.set_rule(earn_100000_credits, Has("Progressive Inventory Space", count=3) | can_play_wengrave_shup \
+    | can_play_xx_terror23_xx)
 
     earn_1000000_credits = world.get_location("Wealth: Earn 1000000 Credits") #1,000,000 credits
-    world.set_rule(earn_1000000_credits, lambda state: (state.count("Progressive Inventory Space", world.player) >= 5) | (state.has("Unlock Campaign: Wengrave Shup", world.player) & can_play_wengrave_shup) \
-    | (state.has("Unlock Campaign: xX_Terror23_Xx", world.player) & can_play_xx_terror23_xx))
+    world.set_rule(earn_1000000_credits, Has("Progressive Inventory Space", count=5) | can_play_wengrave_shup \
+    | can_play_xx_terror23_xx)
 
     earn_10000000_credits = world.get_location("Wealth: Earn 10000000 Credits") #10,000,000 credits
-    world.set_rule(earn_10000000_credits, lambda state: (state.count("Progressive Inventory Space", world.player) >= 7) | (state.has("Unlock Campaign: xX_Terror23_Xx", world.player) & can_play_xx_terror23_xx))
+    world.set_rule(earn_10000000_credits, Has("Progressive Inventory Space", count=7) | can_play_xx_terror23_xx)
 
     earn_100000000_credits = world.get_location("Wealth: Earn 100000000 Credits") #100,000,000 credits
-    world.set_rule(earn_100000000_credits, lambda state: (state.count("Progressive Inventory Space", world.player) >= 9) and ((state.has("Unlock Campaign: Wengrave Shup", world.player) & can_play_wengrave_shup) \
-    | (state.has("Unlock Campaign: xX_Terror23_Xx", world.player) & can_play_xx_terror23_xx)))
+    world.set_rule(earn_100000000_credits, Has("Progressive Inventory Space", count=9) | can_play_wengrave_shup \
+    | can_play_xx_terror23_xx)
 
     earn_1000000000_credits = world.get_location("Wealth: Earn 1000000000 Credits") #1,000,000,000 credits
-    world.set_rule(earn_1000000000_credits, lambda state: (state.count("Progressive Inventory Space", world.player) >= 9) and ((state.has("Unlock Campaign: Wengrave Shup", world.player) & can_play_wengrave_shup) \
-    | (state.has("Unlock Campaign: xX_Terror23_Xx", world.player) & can_play_xx_terror23_xx)))
+    world.set_rule(earn_1000000000_credits, Has("Progressive Inventory Space", count=9) | can_play_wengrave_shup \
+    | can_play_xx_terror23_xx)
 
     profit_1000_credits = world.get_location("Trade Profit: Earn 1000 Credits") #1,000 credits
-    world.set_rule(profit_1000_credits, lambda state: state.count("Progressive Inventory Space", world.player) >= 2)
+    world.set_rule(profit_1000_credits, Has("Progressive Inventory Space", count=2))
 
     lose_1000_credits = world.get_location("Trade Loss: Lose 1000 Credits") #1,000 credits
-    world.set_rule(lose_1000_credits, lambda state: state.count("Progressive Inventory Space", world.player) >= 2)
+    world.set_rule(lose_1000_credits, Has("Progressive Inventory Space", count=2))
 
     profit_10000_credits = world.get_location("Trade Profit: Earn 10000 Credits") #10,000 credits
-    world.set_rule(profit_10000_credits, lambda state: (state.count("Progressive Inventory Space", world.player) >= 5) | (state.has("Unlock Campaign: Rep. Hoddle", world.player) & can_play_rep_hoddle) \
-    | (state.has("Unlock Campaign: Wengrave Shup", world.player) & can_play_wengrave_shup) | (state.has("Unlock Campaign: xX_Terror23_Xx", world.player) & can_play_xx_terror23_xx))
+    world.set_rule(profit_10000_credits, Has("Progressive Inventory Space", count=5) | can_play_rep_hoddle \
+    | can_play_wengrave_shup | can_play_xx_terror23_xx)
 
     lose_10000_credits = world.get_location("Trade Loss: Lose 10000 Credits") #10,000 credits
-    world.set_rule(lose_10000_credits, lambda state: (state.count("Progressive Inventory Space", world.player) >= 5) | (state.has("Unlock Campaign: Wengrave Shup", world.player) & can_play_wengrave_shup) \
-    | (state.has("Unlock Campaign: xX_Terror23_Xx", world.player) & can_play_xx_terror23_xx))
+    world.set_rule(lose_10000_credits, Has("Progressive Inventory Space", count=5) | can_play_wengrave_shup \
+    | can_play_xx_terror23_xx)
 
     profit_100000_credits = world.get_location("Trade Profit: Earn 100000 Credits") #100,000 credits
-    world.set_rule(profit_100000_credits, lambda state: (state.count("Progressive Inventory Space", world.player) >= 9) | (state.has("Unlock Campaign: Wengrave Shup", world.player) & can_play_wengrave_shup) \
-    | (state.has("Unlock Campaign: xX_Terror23_Xx", world.player) & can_play_xx_terror23_xx))
+    world.set_rule(profit_100000_credits, Has("Progressive Inventory Space", count=9) | can_play_wengrave_shup \
+    | can_play_xx_terror23_xx)
 
     lose_100000_credits = world.get_location("Trade Loss: Lose 100000 Credits") #100,000 credits
-    world.set_rule(lose_100000_credits, lambda state: (state.count("Progressive Inventory Space", world.player) >= 9) | (state.has("Unlock Campaign: Wengrave Shup", world.player) & can_play_wengrave_shup) \
-    | (state.has("Unlock Campaign: xX_Terror23_Xx", world.player) & can_play_xx_terror23_xx))
+    world.set_rule(lose_100000_credits, Has("Progressive Inventory Space", count=9) | can_play_wengrave_shup \
+    | can_play_xx_terror23_xx)
 
     
     # APPLY LOGIC TO SPECIES
@@ -457,60 +509,60 @@ def set_all_location_rules(world: SWBTSAP) -> None:
 
     # ==========Event rules==========
     # Set the rules for each of the gold trophies, which require the player to have unlocked the campaign, its planets, and have enough inventory to make profit
-    event_gold_trophy_pixem = world.get_location("Gold Trophy: Pixem")
-    world.set_rule(event_gold_trophy_pixem, lambda state: state.count("Progressive Inventory Space", world.player) >= 1)
+    event_gold_trophy_pixem = world.multiworld.get_location("Pixem Gold Trophy", world.player)
+    world.set_rule(event_gold_trophy_pixem, Has("Progressive Inventory Space", count=1))
 
-    event_gold_trophy_mr_zip_it = world.get_location("Gold Trophy: Mr. Zip It")
-    world.set_rule(event_gold_trophy_mr_zip_it, lambda state: (state.has("Unlock Campaign: Mr. Zip It", world.player) and state.count("Progressive Inventory Space", world.player) >= 3 \
-    and state.count("Progressive Short Capacity", world.player) >= 3 and can_play_mr_zip_it))
+    event_gold_trophy_mr_zip_it = world.multiworld.get_location("Mr. Zip It Gold Trophy", world.player)
+    world.set_rule(event_gold_trophy_mr_zip_it, Has("Progressive Inventory Space", count=3) \
+    & Has("Progressive Short Capacity", count=3) & can_play_mr_zip_it)
 
-    event_gold_trophy_wenbill = world.get_location("Gold Trophy: Wenbill")
-    world.set_rule(event_gold_trophy_wenbill, lambda state: (state.has("Unlock Campaign: Wenbill", world.player) and state.count("Progressive Inventory Space", world.player) >= 5 \
-    and state.count("Progressive Short Capacity", world.player) >= 5 and can_play_wenbill))
+    event_gold_trophy_wenbill = world.multiworld.get_location("Wenbill Gold Trophy", world.player)
+    world.set_rule(event_gold_trophy_wenbill, Has("Progressive Inventory Space", count=5) \
+    & Has("Progressive Short Capacity", count=5) & can_play_wenbill)
 
-    event_gold_trophy_holmit_miskie = world.get_location("Gold Trophy: Holmit Miskie")
-    world.set_rule(event_gold_trophy_holmit_miskie, lambda state: (state.has("Unlock Campaign: Holmit Miskie", world.player) and state.count("Progressive Inventory Space", world.player) >= 1 \
-    and state.count("Progressive Short Capacity", world.player) >= 3 and can_play_holmit_miskie))
+    event_gold_trophy_holmit_miskie = world.multiworld.get_location("Holmit Miskie Gold Trophy", world.player)
+    world.set_rule(event_gold_trophy_holmit_miskie, Has("Progressive Inventory Space", count=1) \
+    & Has("Progressive Short Capacity", count=3) & can_play_holmit_miskie)
 
-    event_gold_trophy_nuria_voll = world.get_location("Gold Trophy: Nuria Voll")
-    world.set_rule(event_gold_trophy_nuria_voll, lambda state: (state.has("Unlock Campaign: Nuria Voll", world.player) and state.count("Progressive Inventory Space", world.player) >= 1 \
-    and state.count("Progressive Short Capacity", world.player) >= 5 and can_play_nuria_voll))
+    event_gold_trophy_nuria_voll = world.multiworld.get_location("Nuria Voll Gold Trophy", world.player)
+    world.set_rule(event_gold_trophy_nuria_voll, Has("Progressive Inventory Space", count=1) \
+    & Has("Progressive Short Capacity", count=5) & can_play_nuria_voll)
 
-    event_gold_trophy_rep_hoddle = world.get_location("Gold Trophy: Rep. Hoddle")
-    world.set_rule(event_gold_trophy_rep_hoddle, lambda state: (state.has("Unlock Campaign: Rep. Hoddle", world.player) and state.count("Progressive Inventory Space", world.player) >= 5 \
-    and state.count("Progressive Short Capacity", world.player) >= 5 and can_play_rep_hoddle))
+    event_gold_trophy_rep_hoddle = world.multiworld.get_location("Rep. Hoddle Gold Trophy", world.player)
+    world.set_rule(event_gold_trophy_rep_hoddle, Has("Progressive Inventory Space", count=5) \
+    & Has("Progressive Short Capacity", count=5) & can_play_rep_hoddle)
 
-    event_gold_trophy_bho_maximum = world.get_location("Gold Trophy: B'ho Maximum")
-    world.set_rule(event_gold_trophy_bho_maximum, lambda state: (state.has("Unlock Campaign: B'ho Maximum", world.player) and state.count("Progressive Inventory Space", world.player) >= 3 \
-    and state.count("Progressive Short Capacity", world.player) >= 6 and can_play_bho_maximum))
+    event_gold_trophy_bho_maximum = world.multiworld.get_location("B'ho Maximum Gold Trophy", world.player)
+    world.set_rule(event_gold_trophy_bho_maximum, Has("Progressive Inventory Space", count=3) \
+    & Has("Progressive Short Capacity", count=6) & can_play_bho_maximum)
 
-    event_gold_trophy_fulds = world.get_location("Gold Trophy: Fulds")
-    world.set_rule(event_gold_trophy_fulds, lambda state: (state.has("Unlock Campaign: Fulds", world.player) and state.count("Progressive Inventory Space", world.player) >= 3 \
-    and state.count("Progressive Short Capacity", world.player) >= 5 and can_play_fulds))
+    event_gold_trophy_fulds = world.multiworld.get_location("Fulds Gold Trophy", world.player)
+    world.set_rule(event_gold_trophy_fulds, Has("Progressive Inventory Space", count=3) \
+    & Has("Progressive Short Capacity", count=5) & can_play_fulds)
 
-    event_gold_trophy_avett_clime = world.get_location("Gold Trophy: Avett Clime")
-    world.set_rule(event_gold_trophy_avett_clime, lambda state: (state.has("Unlock Campaign: Avett Clime", world.player) and state.count("Progressive Inventory Space", world.player) >= 5 \
-    and state.count("Progressive Short Capacity", world.player) >= 8 and can_play_avett_clime))
+    event_gold_trophy_avett_clime = world.multiworld.get_location("Avett Clime Gold Trophy", world.player)
+    world.set_rule(event_gold_trophy_avett_clime, Has("Progressive Inventory Space", count=5) \
+    & Has("Progressive Short Capacity", count=8) & can_play_avett_clime)
 
-    event_gold_trophy_citizen_grumble = world.get_location("Gold Trophy: Citizen Grumble")
-    world.set_rule(event_gold_trophy_citizen_grumble, lambda state: (state.has("Unlock Campaign: Citizen Grumble", world.player) and state.count("Progressive Inventory Space", world.player) >= 5 \
-    and state.count("Progressive Short Capacity", world.player) >= 5 and can_play_citizen_grumble))
+    event_gold_trophy_citizen_grumble = world.multiworld.get_location("Citizen Grumble Gold Trophy", world.player)
+    world.set_rule(event_gold_trophy_citizen_grumble, Has("Progressive Inventory Space", count=5) \
+    & Has("Progressive Short Capacity", count=5) & can_play_citizen_grumble)
 
-    event_gold_trophy_wengrave_shup = world.get_location("Gold Trophy: Wengrave Shup")
-    world.set_rule(event_gold_trophy_wengrave_shup, lambda state: (state.has("Unlock Campaign: Wengrave Shup", world.player) and state.count("Progressive Inventory Space", world.player) >= 9 \
-    and state.count("Progressive Short Capacity", world.player) >= 15 and can_play_wengrave_shup))
+    event_gold_trophy_wengrave_shup = world.multiworld.get_location("Wengrave Shup Gold Trophy", world.player)
+    world.set_rule(event_gold_trophy_wengrave_shup, Has("Progressive Inventory Space", count=9) \
+    & Has("Progressive Short Capacity", count=15) & can_play_wengrave_shup)
 
-    event_gold_trophy_xx_terror23_xx = world.get_location("Gold Trophy: xX_Terror23_Xx")
-    world.set_rule(event_gold_trophy_xx_terror23_xx, lambda state: (state.has("Unlock Campaign: xX_Terror23_Xx", world.player) and state.count("Progressive Inventory Space", world.player) >= 6 \
-    and state.count("Progressive Short Capacity", world.player) >= 15 and can_play_xx_terror23_xx))
+    event_gold_trophy_xx_terror23_xx = world.multiworld.get_location("xX_Terror23_Xx Gold Trophy", world.player)
+    world.set_rule(event_gold_trophy_xx_terror23_xx, Has("Progressive Inventory Space", count=6) \
+    & Has("Progressive Short Capacity", count=15) & can_play_xx_terror23_xx)
 
-    event_gold_trophy_wenbills_nightmare = world.get_location("Gold Trophy: Wenbill's Nightmare")
-    world.set_rule(event_gold_trophy_wenbills_nightmare, lambda state: (state.has("Unlock Campaign: Wenbill's Nightmare", world.player) and state.count("Progressive Inventory Space", world.player) >= 9 \
-    and state.count("Progressive Short Capacity", world.player) >= 15 and can_play_wenbills_nightmare))
+    event_gold_trophy_wenbills_nightmare = world.multiworld.get_location("Wenbill's Nightmare Gold Trophy", world.player)
+    world.set_rule(event_gold_trophy_wenbills_nightmare, Has("Progressive Inventory Space", count=9) \
+    & Has("Progressive Short Capacity", count=15) & can_play_wenbills_nightmare)
 
-    event_gold_trophy_grob_olk = world.get_location("Gold Trophy: Grob Olk")
-    world.set_rule(event_gold_trophy_grob_olk, lambda state: (state.has("Unlock Campaign: Grob Olk", world.player) and state.count("Progressive Inventory Space", world.player) >= 9 \
-    and state.count("Progressive Short Capacity", world.player) >= 15 and can_play_grob_olk))
+    event_gold_trophy_grob_olk = world.multiworld.get_location("Grob Olk Gold Trophy", world.player)
+    world.set_rule(event_gold_trophy_grob_olk, Has("Progressive Inventory Space", count=9) \
+    & Has("Progressive Short Capacity", count=15) & can_play_grob_olk)
 
-def set_completion_condition(world: SWBTSAP, options: int) -> None:
-    world.set_completion_rule(_has_enough_trophies(world, options))
+def set_completion_condition(world: SWBTSAP, goal: int) -> None:
+    world.set_completion_rule(_has_enough_trophies(world, goal))
