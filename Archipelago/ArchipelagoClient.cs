@@ -116,6 +116,11 @@ public class ArchipelagoClient
 #endif
             SlotData = session.DataStorage.GetSlotData();
             
+            if (Convert.ToBoolean(SlotData["deathlink"]))
+            {
+                DeathLinkHandler.ToggleDeathLink();
+            }
+            
             outText = $"Successfully connected to {ServerData.Uri} as {ServerData.SlotName}!";
             
             ArchipelagoConsole.LogMessage(outText);
@@ -167,10 +172,6 @@ public class ArchipelagoClient
     /// <param name="helper">item helper which we can grab our item from</param>
     private void OnItemReceived(ReceivedItemsHelper helper)
     {
-        Plugin.Logger.LogInfo(
-            $"OnItemReceived: helper.Index={helper.Index}, " +
-            $"ServerData.Index={ServerData.Index}, " +
-            $"LastChecked={Plugin.LastCheckedItemIndex}");
         if (helper.Index <= ServerData.Index) return;
         if (helper.Index <= Plugin.LastCheckedItemIndex)
         {
@@ -184,12 +185,10 @@ public class ArchipelagoClient
         // If the save hasn't finished loading, don't add yet!
         if (ArchipelagoSaveHelper.LoadingSave)
         {
-            Plugin.Logger.LogInfo("Skipped! Still Loading.");
             PendingItems.Enqueue((helper.Index, itemName));
         }
         else
         {
-            Plugin.Logger.LogInfo("Finished loading. Applying Item");
             ItemHandler.GiveItem(itemName);
             Plugin.LastCheckedItemIndex = helper.Index; // For saving
         }

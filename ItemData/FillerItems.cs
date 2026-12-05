@@ -40,10 +40,6 @@ public class FillerItems
             case "Bank Heist (5,000 Credits)":
                 GiveCredits(5000);
                 break;
-            default:
-                ArchipelagoConsole.LogMessage("Filing Paperwork...");
-                ArchipelagoConsole.LogMessage("Nothing Happened!");
-                break;
         }
     }
 

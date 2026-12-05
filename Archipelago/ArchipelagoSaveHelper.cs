@@ -21,6 +21,7 @@ public class ArchipelagoSaveHelper : MonoBehaviour
         public List<string> UnlockedPlanets = new(){"AOR286-4"};
         public int totalStockInventory = 1;
         public int totalShortInventory = 1;
+        public int creditHelperTotal;
     }
     
     [HarmonyPatch(typeof(SaveSystem), "SaveAllData")]
@@ -35,11 +36,6 @@ public class ArchipelagoSaveHelper : MonoBehaviour
     private static void SaveData(string saveSlot)
     {
         string saveFilePath = Path.Combine(Application.persistentDataPath, $"{AP_SAVESTATE_FILE_NAME}_{saveSlot}.sav");
-        Plugin.Logger.LogInfo($"CheckedLocations null: {Plugin.CheckedLocations == null}");
-        Plugin.Logger.LogInfo($"CheckedGoalLocations null: {Plugin.CheckedGoalLocations == null}");
-        Plugin.Logger.LogInfo($"UnlockedCampaigns null: {CampaignItems.UnlockedCampaigns == null}");
-        Plugin.Logger.LogInfo($"UnlockedConsultants null: {ConsultantItems.UnlockedConsultants == null}");
-        Plugin.Logger.LogInfo($"UnlockedPlanets null: {PlanetItems.UnlockedPlanets == null}");
         var data = new APSaveData
         {
             LastCheckedItemIndex = Plugin.LastCheckedItemIndex,
@@ -50,6 +46,7 @@ public class ArchipelagoSaveHelper : MonoBehaviour
             UnlockedPlanets = PlanetItems.UnlockedPlanets.ToList(),
             totalStockInventory = InventoryItems.totalStockInventory,
             totalShortInventory = InventoryItems.totalShortInventory,
+            creditHelperTotal = HelperItems.creditHelperTotal,
         };
         
         string saveData = JsonConvert.SerializeObject(data, Formatting.Indented);
@@ -73,9 +70,7 @@ public class ArchipelagoSaveHelper : MonoBehaviour
         PlanetItems.UnlockedPlanets = new HashSet<string>(saveData.UnlockedPlanets);
         InventoryItems.totalStockInventory = saveData.totalStockInventory;
         InventoryItems.totalShortInventory = saveData.totalShortInventory;
-        
-        Plugin.Logger.LogInfo($"Loaded AP Save: {Plugin.LastCheckedItemIndex} items and {Plugin.CheckedLocations.Count} locations read.");
-        Plugin.Logger.LogInfo($"Number of goal events achieved: {Plugin.CheckedGoalLocations.Count}");
+        HelperItems.creditHelperTotal = saveData.creditHelperTotal;
 
         ArchipelagoClient.FinishLoading();
         LoadingSave = false;

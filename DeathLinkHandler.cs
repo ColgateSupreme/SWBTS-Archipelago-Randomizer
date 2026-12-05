@@ -16,6 +16,7 @@ public class DeathLinkHandler
     private readonly Random random = new();
     private static bool deathLinkTriggered = false;
     private static DeathLinkHandler instance;
+    private static UIPortfolioScreenLoans deathInstance;
 
     /// <summary>
     /// instantiates our death link handler, sets up the hook for receiving death links, and enables death link if needed
@@ -61,10 +62,13 @@ public class DeathLinkHandler
     private void DeathLinkReceived(DeathLink deathLink)
     {
         deathLinks.Enqueue(deathLink);
-
+        
         Plugin.Logger.LogDebug(deathLink.Cause.IsNullOrWhiteSpace()
             ? $"Received Death Link from: {deathLink.Source}"
             : deathLink.Cause);
+
+        //if (GameManager.instance?.campaignManager?.GetActiveCampaign() != null)
+            //instance.KillPlayer();
     }
 
     /// <summary>
@@ -73,27 +77,15 @@ public class DeathLinkHandler
     /// </summary>
     public void KillPlayer()
     {
-        try
-        {
-            if (deathLinks.Count < 1) return;
+        //if (deathLinks.Count < 1) return;
 
-            var deathLink = deathLinks.Dequeue();
-            var cause = deathLink.Cause.IsNullOrWhiteSpace() ? GetDeathLinkCause(deathLink) : deathLink.Cause;
-
-            //TODO kill the player
-            deathLinkTriggered = true;
-            GameManager.instance.campaignManager.GetActiveCampaign().KillPlayer();
-            deathLinkTriggered = false;
-            /* SOMETHING LIKE THIS
-            CampaignState campaignState = GameManager.instance?.campaignManager?.GetActiveCampaign();
-            if (campaignState != null)
-                campaignState.KillPlayer(); */
-            Plugin.Logger.LogMessage(cause);
-        }
-        catch (Exception e)
-        {
-            Plugin.Logger.LogError(e);
-        }
+        //var deathLink = deathLinks.Dequeue();
+        //var cause = deathLink.Cause.IsNullOrWhiteSpace() ? GetDeathLinkCause(deathLink) : deathLink.Cause;
+        
+        //deathLinkTriggered = true;
+        //deathInstance.LoanSharkKillDialogue();
+        //deathLinkTriggered = false;
+        //Plugin.Logger.LogMessage(cause);
     }
 
     /// <summary>
@@ -135,16 +127,29 @@ public class DeathLinkHandler
         "drank Glepple tranquilizer",
         "was sued by HestCorp",
     };
+    
+    // Send death when campaign ends in failure
+    [HarmonyPatch(typeof(CampaignState))]
+    [HarmonyPatch(nameof(CampaignState.CreateCompletionState))]
+    static class SendDeathlinkPatchPatch
+    {
+        static void Postfix(CampaignState __instance)
+        {
+            if (__instance.GetCompletionState() == CampaignState.CompletionState.FailedKilled)
+                if (!deathLinkTriggered)
+                {
+                    instance.SendDeathLink();
+                }
+        }
+    }
 
-    [HarmonyPatch(typeof(CampaignState), "KillPlayer")]
-    public static class KillPlayerPatch
+    // Try to process any pending kill commands when the day starts
+    [HarmonyPatch(typeof(GameState), "IntroTransitionFinished")]
+    public static class ReceiveDeathLinkPatch
     {
         public static void Postfix()
         {
-            if (!deathLinkTriggered)
-            {
-                instance.SendDeathLink();
-            }
+            instance.KillPlayer();
         }
     }
 }

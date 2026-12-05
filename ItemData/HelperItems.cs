@@ -4,7 +4,7 @@ namespace SWBTS_AP.ItemData;
 
 public class HelperItems
 {
-    private static int creditHelperTotal = 0;
+    public static int creditHelperTotal = 0;
     public static void GiveItem(string item)
     {
         if (item == "Credit Helper")
